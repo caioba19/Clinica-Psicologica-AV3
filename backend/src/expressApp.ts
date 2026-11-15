@@ -1,6 +1,9 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { patientRoutes } from './routes/patientRoutes';
 import { sessionRoutes } from './routes/sessionRoutes';
 import { authRoutes } from './routes/authRoutes';
@@ -47,6 +50,19 @@ app.use('/api', reportRoutes);
 app.get('/api/health', (req, res) => {
   return res.status(200).json({ status: 'OK', message: 'API PsicoManager rodando!' });
 });
+
+// Em produção, serve os arquivos estáticos do front-end compilado pelo Vite
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const distPath = path.resolve(__dirname, '../../dist');
+
+if (fs.existsSync(distPath)) {
+  app.use(express.static(distPath));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+}
 
 app.use((error: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
   if (res.headersSent) return next(error);
