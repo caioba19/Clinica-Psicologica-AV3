@@ -1,6 +1,13 @@
 
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+let rawApiUrl = (import.meta.env.VITE_API_URL || '/api').trim();
+if (rawApiUrl.endsWith('/health')) {
+  rawApiUrl = rawApiUrl.replace(/\/health$/, '');
+}
+if (rawApiUrl.length > 1 && rawApiUrl.endsWith('/')) {
+  rawApiUrl = rawApiUrl.slice(0, -1);
+}
+const API_BASE_URL = rawApiUrl;
 
 export interface ApiResponse<T = any> {
   success: boolean;

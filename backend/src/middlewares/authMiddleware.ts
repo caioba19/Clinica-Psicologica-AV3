@@ -14,9 +14,11 @@ export interface AuthRequest extends Request {
 }
 
 export const authenticateToken = async (req: AuthRequest, res: Response, next: NextFunction) => {
+  const authHeader = req.headers.authorization;
+  const bearerToken = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
   const cookieHeader = req.headers.cookie || '';
   const cookieToken = cookieHeader.match(/(?:^|;\s*)psico_token=([^;]+)/)?.[1];
-  const token = cookieToken;
+  const token = bearerToken || cookieToken;
 
   if (!token) {
     return res.status(401).json({ error: 'Acesso negado. Token de autenticação não fornecido.' });
