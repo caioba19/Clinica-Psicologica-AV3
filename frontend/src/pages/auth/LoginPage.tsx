@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -13,6 +13,25 @@ export const LoginPage: React.FC = () => {
   const { login } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+
+  // Força tema claro enquanto o usuário está na tela de login (página pública)
+  useEffect(() => {
+    const prevTheme = document.documentElement.getAttribute('data-theme');
+    const prevBodyClass = document.body.classList.contains('dark-theme');
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.body.classList.remove('dark-theme');
+    return () => {
+      // Restaura o tema original ao sair da tela de login
+      if (prevTheme) {
+        document.documentElement.setAttribute('data-theme', prevTheme);
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      if (prevBodyClass) {
+        document.body.classList.add('dark-theme');
+      }
+    };
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();

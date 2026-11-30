@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../../services/api';
 
@@ -12,6 +12,19 @@ export const ForgotPasswordPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  // Força tema claro enquanto o usuário está nesta página pública
+  useEffect(() => {
+    const prevTheme = document.documentElement.getAttribute('data-theme');
+    const prevBodyClass = document.body.classList.contains('dark-theme');
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.body.classList.remove('dark-theme');
+    return () => {
+      if (prevTheme) document.documentElement.setAttribute('data-theme', prevTheme);
+      else document.documentElement.removeAttribute('data-theme');
+      if (prevBodyClass) document.body.classList.add('dark-theme');
+    };
+  }, []);
 
   const requestReset = async (event: React.FormEvent) => {
     event.preventDefault();
