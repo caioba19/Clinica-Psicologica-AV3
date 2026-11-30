@@ -135,25 +135,36 @@ input[placeholder*="seu.email"]::placeholder,
   opacity: 1 !important;
 }
 
-/* Campos da tela de login - no modo claro */
-[data-theme="light"] .login-input-field input,
-:root:not([data-theme="dark"]) .login-input-field input {
-  color: #17262b !important;
-  -webkit-text-fill-color: #17262b !important;
+/* Campos da tela de login - SEMPRE fundo branco nítido e texto escuro */
+.login-input-field,
+[data-theme="dark"] .login-input-field,
+body.dark-theme .login-input-field {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  border: 1.5px solid #e3eaed !important;
 }
 
-/* Campos da tela de login - no modo escuro */
+.login-input-field input,
+.login-input-field input.bg-transparent,
 [data-theme="dark"] .login-input-field input,
 [data-theme="dark"] .login-input-field input.bg-transparent,
 body.dark-theme .login-input-field input {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #17262b !important;
+  -webkit-text-fill-color: #17262b !important;
+  background-color: transparent !important;
+  background: transparent !important;
 }
 
-[data-theme="dark"] .login-input-field,
-body.dark-theme .login-input-field {
-  background-color: #1b2428 !important;
-  border-color: #3d515a !important;
+.login-input-field input::placeholder,
+[data-theme="dark"] .login-input-field input::placeholder,
+body.dark-theme .login-input-field input::placeholder {
+  color: #8a989d !important;
+  opacity: 1 !important;
+}
+
+.login-input-field i,
+[data-theme="dark"] .login-input-field i {
+  color: #8a989d !important;
 }
 
 /* Autofill - evitar que Chrome/Edge aplique fundo escuro */
