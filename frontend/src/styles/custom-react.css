@@ -153,6 +153,9 @@ body.dark-theme .login-input-field input {
   -webkit-text-fill-color: #17262b !important;
   background-color: transparent !important;
   background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .login-input-field input::placeholder,
