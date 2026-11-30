@@ -9,8 +9,8 @@ import { NodePasswordResetService } from '../services/NodePasswordResetService';
 const authCookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: (process.env.NODE_ENV === 'production' ? 'none' : 'lax') as 'none' | 'lax',
-  path: '/'
+  sameSite: 'strict' as const,
+  path: '/api'
 };
 
 export class AuthController {
