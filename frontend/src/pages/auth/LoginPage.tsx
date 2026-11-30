@@ -36,21 +36,23 @@ export const LoginPage: React.FC = () => {
     showToast('Credenciais de demonstração preenchidas!', 'info');
   };
 
+  const isDark = theme === 'dark';
+
   return (
     <div
       style={{
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: isDark ? '#12181b' : '#FFFFFF',
         fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
       }}
     >
       {/* Top Navbar Institucional */}
       <header
         style={{
-          borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
-          backgroundColor: '#FFFFFF',
+          borderBottom: isDark ? '1px solid #2b393f' : '1px solid rgba(0, 0, 0, 0.08)',
+          backgroundColor: isDark ? '#0f1c21' : '#FFFFFF',
           padding: '14px 36px',
           display: 'flex',
           alignItems: 'center',
@@ -65,7 +67,7 @@ export const LoginPage: React.FC = () => {
               alignItems: 'center',
               gap: '10px',
               textDecoration: 'none',
-              color: '#173f4b'
+              color: isDark ? '#ffffff' : '#173f4b'
             }}
           >
             <img
@@ -79,22 +81,22 @@ export const LoginPage: React.FC = () => {
                 boxShadow: '0 4px 12px rgba(44, 95, 110, 0.2)'
               }}
             />
-            <span style={{ fontSize: '19px', fontWeight: 800, color: '#173f4b' }}>
+            <span style={{ fontSize: '19px', fontWeight: 800, color: isDark ? '#ffffff' : '#173f4b' }}>
               Psico<span style={{ color: '#5cb8a8' }}>Manager</span>
             </span>
           </Link>
 
           <nav className="d-none d-md-flex align-items-center gap-4" style={{ fontSize: '13.5px', fontWeight: 600 }}>
-            <Link to="/como-funciona" style={{ color: '#5f6f75', textDecoration: 'none' }}>
+            <Link to="/como-funciona" style={{ color: isDark ? '#9cb1b8' : '#5f6f75', textDecoration: 'none' }}>
               Como funciona
             </Link>
-            <Link to="/para-psicologos" style={{ color: '#5f6f75', textDecoration: 'none' }}>
+            <Link to="/para-psicologos" style={{ color: isDark ? '#9cb1b8' : '#5f6f75', textDecoration: 'none' }}>
               Para psicólogos
             </Link>
-            <Link to="/para-empresas" style={{ color: '#5f6f75', textDecoration: 'none' }}>
+            <Link to="/para-empresas" style={{ color: isDark ? '#9cb1b8' : '#5f6f75', textDecoration: 'none' }}>
               Para empresas
             </Link>
-            <Link to="/blog" style={{ color: '#5f6f75', textDecoration: 'none' }}>
+            <Link to="/blog" style={{ color: isDark ? '#9cb1b8' : '#5f6f75', textDecoration: 'none' }}>
               Blog
             </Link>
           </nav>
@@ -105,31 +107,31 @@ export const LoginPage: React.FC = () => {
             type="button"
             onClick={toggleTheme}
             style={{
-              background: 'transparent',
-              border: '1px solid #e3eaed',
+              background: isDark ? '#1b2428' : '#fff',
+              border: isDark ? '1px solid #3d515a' : '1px solid #e3eaed',
               borderRadius: '8px',
               padding: '7px 14px',
               cursor: 'pointer',
-              color: '#2c5f6e',
+              color: isDark ? '#b8e3dc' : '#2c5f6e',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
               fontSize: '13px',
               fontWeight: 600
             }}
-            title={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
-            aria-label={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
+            title={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
+            aria-label={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
           >
-            <i className={`bi bi-${theme === 'dark' ? 'sun-fill text-warning' : 'moon-stars-fill'}`}></i>
-            <span className="d-none d-sm-inline">{theme === 'dark' ? 'Tema Claro' : 'Tema Escuro'}</span>
+            <i className={`bi bi-${isDark ? 'sun-fill text-warning' : 'moon-stars-fill'}`}></i>
+            <span className="d-none d-sm-inline">{isDark ? 'Tema Claro' : 'Tema Escuro'}</span>
           </button>
           <Link
             to="/como-funciona"
             className="d-none d-sm-inline-flex"
             style={{
-              border: '1px solid #e3eaed',
-              backgroundColor: '#fff',
-              color: '#2c5f6e',
+              border: isDark ? '1px solid #3d515a' : '1px solid #e3eaed',
+              backgroundColor: isDark ? '#1b2428' : '#fff',
+              color: isDark ? '#b8e3dc' : '#2c5f6e',
               borderRadius: '8px',
               padding: '7px 16px',
               fontSize: '13px',
@@ -280,11 +282,11 @@ export const LoginPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Painel Direito: Formulário de Login (#FFFFFF) */}
+        {/* Painel Direito: Formulário de Login */}
         <div
           style={{
             flex: '1',
-            backgroundColor: '#FFFFFF',
+            backgroundColor: isDark ? '#12181b' : '#FFFFFF',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -297,14 +299,14 @@ export const LoginPage: React.FC = () => {
                 style={{
                   fontSize: '26px',
                   fontWeight: 700,
-                  color: '#17262b',
+                  color: isDark ? '#FFFFFF' : '#17262b',
                   marginBottom: '6px',
                   fontFamily: 'Playfair Display, Georgia, serif'
                 }}
               >
                 Bem-vindo de volta
               </h2>
-              <p style={{ fontSize: '13.5px', color: '#5f6f75', margin: 0 }}>
+              <p style={{ fontSize: '13.5px', color: isDark ? '#9cb1b8' : '#5f6f75', margin: 0 }}>
                 Faça login para acessar o sistema
               </p>
             </div>
@@ -312,7 +314,7 @@ export const LoginPage: React.FC = () => {
             <form onSubmit={handleLogin}>
               {/* Campo E-mail / Identificador */}
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#17262b', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: isDark ? '#e6edf0' : '#17262b', marginBottom: '6px' }}>
                   E-mail
                 </label>
                 <div
@@ -320,9 +322,9 @@ export const LoginPage: React.FC = () => {
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    border: '1.5px solid #e3eaed',
+                    border: isDark ? '1.5px solid #3d515a' : '1.5px solid #e3eaed',
                     borderRadius: '8px',
-                    backgroundColor: '#ffffff',
+                    backgroundColor: isDark ? '#1b2428' : '#ffffff',
                     height: '44px',
                     padding: '0 12px'
                   }}
@@ -343,9 +345,9 @@ export const LoginPage: React.FC = () => {
                       background: 'transparent',
                       backgroundColor: 'transparent',
                       fontSize: '14px',
-                      color: '#17262b',
+                      color: isDark ? '#ffffff' : '#17262b',
                       padding: 0,
-                      WebkitTextFillColor: '#17262b'
+                      WebkitTextFillColor: isDark ? '#ffffff' : '#17262b'
                     }}
                   />
                 </div>
@@ -353,7 +355,7 @@ export const LoginPage: React.FC = () => {
 
               {/* Campo Senha */}
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#17262b', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: isDark ? '#e6edf0' : '#17262b', marginBottom: '6px' }}>
                   Senha
                 </label>
                 <div
@@ -361,9 +363,9 @@ export const LoginPage: React.FC = () => {
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    border: '1.5px solid #e3eaed',
+                    border: isDark ? '1.5px solid #3d515a' : '1.5px solid #e3eaed',
                     borderRadius: '8px',
-                    backgroundColor: '#ffffff',
+                    backgroundColor: isDark ? '#1b2428' : '#ffffff',
                     height: '44px',
                     padding: '0 12px'
                   }}
@@ -384,9 +386,9 @@ export const LoginPage: React.FC = () => {
                       background: 'transparent',
                       backgroundColor: 'transparent',
                       fontSize: '14px',
-                      color: '#17262b',
+                      color: isDark ? '#ffffff' : '#17262b',
                       padding: 0,
-                      WebkitTextFillColor: '#17262b'
+                      WebkitTextFillColor: isDark ? '#ffffff' : '#17262b'
                     }}
                   />
                   <button
@@ -412,7 +414,7 @@ export const LoginPage: React.FC = () => {
 
               {/* Lembrar-me & Esqueci minha senha */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '22px' }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#5f6f75', cursor: 'pointer', margin: 0 }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: isDark ? '#9cb1b8' : '#5f6f75', cursor: 'pointer', margin: 0 }}>
                   <input
                     type="checkbox"
                     className="form-check-input"
@@ -425,7 +427,7 @@ export const LoginPage: React.FC = () => {
 
                 <Link
                   to="/recuperar-senha"
-                  style={{ fontSize: '13px', color: '#2c5f6e', fontWeight: 600, textDecoration: 'none' }}
+                  style={{ fontSize: '13px', color: isDark ? '#5cb8a8' : '#2c5f6e', fontWeight: 600, textDecoration: 'none' }}
                 >
                   Esqueci minha senha
                 </Link>
@@ -469,18 +471,18 @@ export const LoginPage: React.FC = () => {
               style={{
                 marginTop: '24px',
                 padding: '14px 16px',
-                backgroundColor: '#f5f7f8',
+                backgroundColor: isDark ? '#1b2428' : '#f5f7f8',
                 borderRadius: '8px',
-                border: '1px solid #e3eaed',
+                border: isDark ? '1px solid #2b393f' : '1px solid #e3eaed',
                 fontSize: '12.5px',
-                color: '#5f6f75'
+                color: isDark ? '#9cb1b8' : '#5f6f75'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <strong style={{ color: '#17262b' }}>Acesso demonstração:</strong>
+                <strong style={{ color: isDark ? '#ffffff' : '#17262b' }}>Acesso demonstração:</strong>
                 <span
                   onClick={handlePreencherDemo}
-                  style={{ color: '#2c5f6e', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                  style={{ color: '#5cb8a8', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
                 >
                   Preencher
                 </span>

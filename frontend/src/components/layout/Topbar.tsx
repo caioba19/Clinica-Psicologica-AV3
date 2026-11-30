@@ -61,17 +61,17 @@ const NotificationBell: React.FC = () => {
         >
           <div
             style={{
-              padding: '12px 16px', borderBottom: '1px solid var(--border-color, #e2e8f0)',
+              padding: '12px 16px', borderBottom: '1px solid var(--border, #e2e8f0)',
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
               background: 'var(--bg-card, #ffffff)'
             }}
           >
-            <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--text-main, #1a202c)' }}>Notificações</span>
+            <span style={{ fontWeight: 700, fontSize: 14, color: 'var(--text-primary, #1a202c)' }}>Notificações</span>
             {unread > 0 && (
               <span
                 role="button"
                 onClick={markAllRead}
-                style={{ fontSize: 11, color: '#2b6cb0', cursor: 'pointer' }}
+                style={{ fontSize: 11, color: '#5cb8a8', fontWeight: 600, cursor: 'pointer' }}
               >
                 Marcar todas como lidas
               </span>
@@ -88,13 +88,13 @@ const NotificationBell: React.FC = () => {
                 key={n.id}
                 style={{
                   padding: '12px 16px', display: 'flex', gap: 12, alignItems: 'flex-start',
-                  borderBottom: '1px solid var(--border-color, #f0f0f0)',
-                  background: n.read ? 'var(--bg-card, #ffffff)' : '#f0f7ff'
+                  borderBottom: '1px solid var(--border, #f0f0f0)',
+                  background: n.read ? 'var(--bg-card, #ffffff)' : (theme === 'dark' ? 'rgba(92, 184, 168, 0.12)' : '#f0f7ff')
                 }}
               >
-                <i className={`bi bi-${n.icon}`} style={{ color: '#2b6cb0', fontSize: 18, marginTop: 2 }}></i>
+                <i className={`bi bi-${n.icon}`} style={{ color: '#5cb8a8', fontSize: 18, marginTop: 2 }}></i>
                 <div style={{ flex: 1 }}>
-                  <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4, color: 'var(--text-main, #1a202c)' }}>{n.text}</p>
+                  <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4, color: 'var(--text-primary, #1a202c)', fontWeight: n.read ? 400 : 600 }}>{n.text}</p>
                   <span style={{ fontSize: 11, color: 'var(--text-muted, #718096)' }}>{n.time}</span>
                 </div>
                 {!n.read && (
@@ -103,11 +103,11 @@ const NotificationBell: React.FC = () => {
               </div>
             ))
           )}
-          <div style={{ padding: '10px 16px', textAlign: 'center', background: 'var(--bg-card, #ffffff)' }}>
+          <div style={{ padding: '10px 16px', textAlign: 'center', background: 'var(--bg-card, #ffffff)', borderTop: '1px solid var(--border, #e2e8f0)' }}>
             <span
               role="button"
               onClick={goToAgenda}
-              style={{ fontSize: 12, color: '#2b6cb0', cursor: 'pointer', textDecoration: 'underline' }}
+              style={{ fontSize: 12, color: '#5cb8a8', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}
             >
               Ver agenda completa
             </span>

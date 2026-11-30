@@ -100,28 +100,60 @@ body.dark-theme .stat-label {
 [data-theme="dark"] .form-select,
 [data-theme="dark"] input,
 [data-theme="dark"] select,
-[data-theme="dark"] textarea {
-  background-color: #151d21 !important;
-  border-color: var(--border) !important;
-  color: var(--text-primary) !important;
+[data-theme="dark"] textarea,
+body.dark-theme .form-control,
+body.dark-theme .form-select,
+body.dark-theme input,
+body.dark-theme select,
+body.dark-theme textarea {
+  background-color: #212c31 !important;
+  border: 1px solid #3d515a !important;
+  color: #f1f5f7 !important;
 }
 
-/* Campos da tela de login - manter claros e transparentes mesmo no modo escuro */
-/* Usar especificidade máxima para sobrescrever qualquer dark-mode */
-body .login-input-field,
-body .login-input-field input,
-body input.bg-transparent,
-body[data-theme="dark"] .login-input-field,
-body[data-theme="dark"] .login-input-field input,
-body[data-theme="dark"] input.bg-transparent,
-[data-theme="dark"] body .login-input-field,
-[data-theme="dark"] .login-input-field,
-[data-theme="dark"] .login-input-field input,
-[data-theme="dark"] input.bg-transparent {
-  background-color: transparent !important;
-  background: transparent !important;
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder,
+[data-theme="dark"] .form-control::placeholder,
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder,
+body.dark-theme .form-control::placeholder {
+  color: #8fa5ae !important;
+  opacity: 1 !important;
+}
+
+/* Newsletter no rodapé */
+input[placeholder*="seu.email"],
+[data-theme="dark"] input[placeholder*="seu.email"] {
+  background-color: #1a2a30 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(92, 184, 168, 0.5) !important;
+}
+
+input[placeholder*="seu.email"]::placeholder,
+[data-theme="dark"] input[placeholder*="seu.email"]::placeholder {
+  color: #9cb1b8 !important;
+  opacity: 1 !important;
+}
+
+/* Campos da tela de login - no modo claro */
+[data-theme="light"] .login-input-field input,
+:root:not([data-theme="dark"]) .login-input-field input {
   color: #17262b !important;
   -webkit-text-fill-color: #17262b !important;
+}
+
+/* Campos da tela de login - no modo escuro */
+[data-theme="dark"] .login-input-field input,
+[data-theme="dark"] .login-input-field input.bg-transparent,
+body.dark-theme .login-input-field input {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+[data-theme="dark"] .login-input-field,
+body.dark-theme .login-input-field {
+  background-color: #1b2428 !important;
+  border-color: #3d515a !important;
 }
 
 /* Autofill - evitar que Chrome/Edge aplique fundo escuro */
