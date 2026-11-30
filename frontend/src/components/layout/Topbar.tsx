@@ -15,6 +15,7 @@ const NotificationBell: React.FC = () => {
   const [notifications, setNotifications] = useState(NOTIFICATIONS);
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { theme } = useTheme();
   const unread = notifications.filter((n) => !n.read).length;
 
   useEffect(() => {
