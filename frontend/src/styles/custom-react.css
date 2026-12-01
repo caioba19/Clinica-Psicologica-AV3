@@ -66,12 +66,30 @@ body.dark-theme .stat-label {
 [data-theme="dark"] .card,
 [data-theme="dark"] .stat-card,
 [data-theme="dark"] .modal-box,
+[data-theme="dark"] .modal-content,
 [data-theme="dark"] .topbar,
 [data-theme="dark"] .card-header,
-[data-theme="dark"] .card-footer {
+[data-theme="dark"] .card-footer,
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-body,
+[data-theme="dark"] .modal-footer {
   background-color: var(--bg-card) !important;
   border-color: var(--border) !important;
   color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .modal-content .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .modal-content .form-label,
+[data-theme="dark"] .modal-content label,
+[data-theme="dark"] .form-label {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--text-secondary) !important;
 }
 
 [data-theme="dark"] .card-title,
@@ -81,11 +99,20 @@ body.dark-theme .stat-label {
   color: var(--text-primary) !important;
 }
 
-[data-theme="dark"] .table {
+[data-theme="dark"] .table,
+[data-theme="dark"] .table > :not(caption) > * > * {
+  --bs-table-bg: transparent !important;
+  --bs-table-color: var(--text-primary) !important;
+  --bs-table-hover-bg: rgba(92, 184, 168, 0.08) !important;
+  --bs-table-hover-color: var(--text-primary) !important;
+  background-color: transparent !important;
   color: var(--text-primary) !important;
 }
 
+[data-theme="dark"] .table-light,
+[data-theme="dark"] .table thead.table-light th,
 [data-theme="dark"] .table thead th {
+  --bs-table-bg: #151d21 !important;
   background-color: #151d21 !important;
   border-color: var(--border) !important;
   color: var(--text-secondary) !important;

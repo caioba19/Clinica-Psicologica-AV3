@@ -332,7 +332,7 @@ export const AdminUsuariosPage: React.FC = () => {
                       </span>
                     </td>
                     <td className="text-muted small">{u.criadoEm}</td>
-                    <td className="text-end">
+                    <td className="text-end text-nowrap">
                       <button
                         className="btn btn-sm btn-outline-primary me-2"
                         onClick={() => handleAbrirEdicao(u)}
@@ -342,6 +342,7 @@ export const AdminUsuariosPage: React.FC = () => {
                       </button>
                       <button
                         className={`btn btn-sm ${u.situacao?.toLowerCase() === 'ativo' ? 'btn-outline-danger' : 'btn-outline-success'}`}
+                        style={{ minWidth: '96px' }}
                         onClick={() => alternarSituacao(u.id, u.nome, u.situacao)}
                         title={u.situacao?.toLowerCase() === 'ativo' ? 'Bloquear Acesso' : 'Desbloquear / Ativar'}
                       >
