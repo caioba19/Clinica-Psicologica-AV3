@@ -129,6 +129,20 @@ Para testar, navegar e demonstrar os diferentes fluxos e permissões do sistema,
 | 🩺 **Psicóloga Clínica** | `dra.sofia@psicomanager.com.br` *(ou `caiov19.2015@gmail.com` / `danieloliveirasilva1905@gmail.com`)* | `123456` | Dra. Sofia Mendes / Caio Vinicius / Daniel Oliveira | **Atendimento & Inovação:** Agenda clínica com agendamento integrado à API (`/agenda`), lista de pacientes vinculados (`/pacientes`), prontuário eletrônico com escala de humor e evolução (`/sessoes`) e emissão de laudos/declarações. *(Tentativa de acessar `/admin/usuarios` é bloqueada).* |
 | 👤 **Paciente / Cliente** | `nascimentoluzg@gmail.com` *(ou `kauanmarinhodeposito178@gmail.com` / `bruno.tavares@email.com`)* | `123456` | Gabriel Nascimento / Kauan Marinho / Bruno Henrique Tavares | **Portal do Paciente:** consulta seus agendamentos persistidos e atualiza a conclusão das atividades atribuídas. *(O acesso aos módulos de gestão é bloqueado).* |
 
+### 📋 Lista Completa de Contas Disponíveis (Senha: `123456`)
+
+| Nome | E-mail | Perfil | Situação |
+| :--- | :--- | :--- | :---: |
+| Renata Farias | `admin@clinica.com` | Administrador Geral | Ativo |
+| Maicon Dias | `maicons4nto@gmail.com` | Administrador Geral | Ativo |
+| Dra. Sofia Mendes | `dra.sofia@psicomanager.com.br` | Psicólogo Clínico | Ativo |
+| Caio Vinicius | `caiov19.2015@gmail.com` | Psicólogo Clínico | Ativo |
+| Daniel Oliveira | `danieloliveirasilva1905@gmail.com` | Psicólogo Clínico | Ativo |
+| Gabriel Nascimento | `nascimentoluzg@gmail.com` | Paciente | Ativo |
+| Kauan Marinho | `kauanmarinhodeposito178@gmail.com` | Paciente | Ativo |
+| Bruno Henrique Tavares | `bruno.tavares@email.com` | Paciente | Ativo |
+| Camila Rocha Pires | `camila.pires@email.com` | Paciente | Inativo *(seed MySQL)* |
+
 > 💡 **Dica para Apresentação:** use o botão de demonstração no login para preencher a conta da psicóloga (`dra.sofia@psicomanager.com.br`, senha `123456`). Essa conta vem do seed local.
 
 ---
