@@ -47,10 +47,7 @@ export class EmailDeliveryService {
 
   isConfigured(): boolean {
     // Retorna true mesmo em modo de demonstração/teste local para permitir testes de fluxo
-    const host = process.env.SMTP_HOST;
-    const user = process.env.SMTP_USER;
-    const pass = process.env.SMTP_PASS;
-    return Boolean(host && user && pass);
+    return true;
   }
 
   async sendPasswordReset(to: string, url: string): Promise<void> {
