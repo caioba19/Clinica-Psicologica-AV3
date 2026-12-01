@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { appointmentService } from '../../services/appointmentService';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -9,6 +10,16 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const { user } = useAuth();
+  const [agendaCount, setAgendaCount] = useState<number>(0);
+
+  useEffect(() => {
+    if (user.perfil !== 'psicologo') return;
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    appointmentService.getByDate(today)
+      .then((list) => setAgendaCount(list.length))
+      .catch(() => setAgendaCount(0));
+  }, [user.perfil, user.id]);
 
   return (
     <>
@@ -183,7 +194,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 >
                   <i className="bi bi-calendar3 nav-icon"></i>
                   <span>Minha Agenda</span>
-                  <span className="nav-badge">5</span>
+                  {agendaCount > 0 && <span className="nav-badge">{agendaCount}</span>}
                 </NavLink>
               </div>
 
