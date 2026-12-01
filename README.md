@@ -125,9 +125,9 @@ Para testar, navegar e demonstrar os diferentes fluxos e permissões do sistema,
 
 | Perfil | E-mail de Acesso | Senha | Nome na Aplicação | O que demonstrar neste perfil |
 | :--- | :--- | :---: | :--- | :--- |
-| 👑 **Administrador Geral** | `admin@clinica.com` | `123456` | Renata Farias | **Painel de Usuários:** Cadastro de novos acessos, edição de nome/e-mail/perfil, bloqueio/desbloqueio imediato, listagem de psicólogos cadastrados e consulta da trilha de auditoria (`/admin/usuarios`). |
-| 🩺 **Psicóloga Clínica** | `dra.sofia@psicomanager.com.br` | `123456` | Dra. Sofia Mendes | **Atendimento & Inovação:** Agenda clínica com agendamento integrado à API (`/agenda`), lista de pacientes vinculados (`/pacientes`), prontuário eletrônico com escala de humor e evolução (`/sessoes`) e emissão de laudos/declarações. *(Tentativa de acessar `/admin/usuarios` é bloqueada).* |
-| 👤 **Paciente / Cliente** | `marcos.andrade@email.com` | `123456` | Marcos Vinícius Andrade | **Portal do Paciente:** consulta seus agendamentos persistidos e atualiza a conclusão das atividades atribuídas. *(O acesso aos módulos de gestão é bloqueado).*
+| 👑 **Administrador Geral** | `admin@clinica.com` *(ou `maicons4nto@gmail.com`)* | `123456` | Renata Farias / Maicon Dias | **Painel de Usuários:** Cadastro de novos acessos, edição de nome/e-mail/perfil, bloqueio/desbloqueio imediato, listagem de psicólogos cadastrados e consulta da trilha de auditoria (`/admin/usuarios`). |
+| 🩺 **Psicóloga Clínica** | `dra.sofia@psicomanager.com.br` *(ou `caiov19.2015@gmail.com` / `danieloliveirasilva1905@gmail.com`)* | `123456` | Dra. Sofia Mendes / Caio Vinicius / Daniel Oliveira | **Atendimento & Inovação:** Agenda clínica com agendamento integrado à API (`/agenda`), lista de pacientes vinculados (`/pacientes`), prontuário eletrônico com escala de humor e evolução (`/sessoes`) e emissão de laudos/declarações. *(Tentativa de acessar `/admin/usuarios` é bloqueada).* |
+| 👤 **Paciente / Cliente** | `nascimentoluzg@gmail.com` *(ou `kauanmarinhodeposito178@gmail.com` / `bruno.tavares@email.com`)* | `123456` | Gabriel Nascimento / Kauan Marinho / Bruno Henrique Tavares | **Portal do Paciente:** consulta seus agendamentos persistidos e atualiza a conclusão das atividades atribuídas. *(O acesso aos módulos de gestão é bloqueado).* |
 
 > 💡 **Dica para Apresentação:** use o botão de demonstração no login para preencher a conta da psicóloga (`dra.sofia@psicomanager.com.br`, senha `123456`). Essa conta vem do seed local.
 
